@@ -1,0 +1,104 @@
+{
+ "brand": "Shime Wedding Planner + Events",
+ "tagline": "Weddings planned with heart, delivered without stress.",
+ "intro": "From the first consultation to the last dance, Shime plans, designs and runs your wedding so you can be present for every moment.",
+ "phone": "0911606003",
+ "email": "shimehub@gmail.com",
+ "address": "Addis Ababa, Ethiopia",
+ "instagram": "https://instagram.com/shime_wedding_plannerevents",
+ "about": "Shime is a full-service wedding planning and events studio in Addis Ababa. We work with trusted photographers, decorators, makeup artists and venues to deliver weddings that feel personal, from traditional Ethiopian ceremonies to modern receptions.",
+ "currency": "ETB",
+ "packages": [
+  {
+   "id": "essential",
+   "name": "Essential",
+   "price": 45000,
+   "deposit": 10000,
+   "items": "Planning consultation\nVendor shortlist\nTimeline and budget\nDay-of coordinator",
+   "showPrice": true,
+   "pay": true
+  },
+  {
+   "id": "signature",
+   "name": "Signature",
+   "price": 95000,
+   "deposit": 20000,
+   "items": "Everything in Essential\nFull décor design\nVendor booking and management\nRehearsal coordination\nBridal party styling",
+   "showPrice": true,
+   "pay": true
+  },
+  {
+   "id": "luxe",
+   "name": "Luxe",
+   "price": 180000,
+   "deposit": 40000,
+   "items": "Everything in Signature\nMulti-day events\nGuest and travel handling\nCustom stage and floral installations\nDedicated planning team",
+   "showPrice": true,
+   "pay": true
+  }
+ ],
+ "phone2": "0911232607",
+ "whatsapp": "251911606003",
+ "waMsg": "Hello Shime, I would like to ask about your wedding planning services.",
+ "showPrices": true,
+ "hero": "img/hero.jpg",
+ "aboutImg": "img/about.jpg",
+ "gallery": [
+  "img/g1.jpg",
+  "img/g2.jpg",
+  "img/g3.jpg",
+  "img/g4.jpg",
+  "img/g5.jpg",
+  "img/g6.jpg",
+  "img/g7.jpg"
+ ],
+ "services": [
+  {
+   "t": "Full wedding planning",
+   "d": "Budget, venue, vendors and timeline managed from engagement to reception."
+  },
+  {
+   "t": "Décor and floral design",
+   "d": "Stage designs, floral arches and table styling built around your colors."
+  },
+  {
+   "t": "Day-of coordination",
+   "d": "One team running the schedule, vendors and guests so you never have to."
+  },
+  {
+   "t": "Traditional ceremonies",
+   "d": "Melse, telosh and engagement events with the right attire and rituals."
+  },
+  {
+   "t": "Bridal party styling",
+   "d": "Color palettes and outfits for bridesmaids, groomsmen and family."
+  },
+  {
+   "t": "Photo and video direction",
+   "d": "Shot lists and schedules built with your photographer for every key moment."
+  }
+ ],
+ "faq": [
+  {
+   "q": "How early should we book?",
+   "a": "We recommend 6 to 12 months ahead, but we also plan shorter timelines. Contact us with your date and we will tell you what is possible."
+  },
+  {
+   "q": "How does the deposit work?",
+   "a": "A deposit reserves your date and is paid securely online through Chapa. The remaining payment schedule is agreed in your planning agreement."
+  },
+  {
+   "q": "Do you plan traditional Ethiopian ceremonies?",
+   "a": "Yes. We plan traditional and modern ceremonies, separately or combined in one celebration."
+  },
+  {
+   "q": "Can we change a package?",
+   "a": "Yes. Every package can be adjusted to your guest count, venue and budget."
+  }
+ ],
+ "testimonials": [],
+ "announce": "Planning a wedding? Call 0911606003 or message us on WhatsApp.",
+ "booked": [],
+ "stats": [],
+ "am": {}
+}
