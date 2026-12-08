@@ -1,7 +1,5 @@
 {
  "brand": "Shime Wedding Planner + Events",
- "tagline": "Weddings planned with heart, delivered without stress.",
- "intro": "From the first consultation to the last dance, Shime plans, designs and runs your wedding so you can be present for every moment.",
  "phone": "0911606003",
  "email": "shimehub@gmail.com",
  "address": "Addis Ababa, Ethiopia",
@@ -99,6 +97,56 @@
  "testimonials": [],
  "announce": "Planning a wedding? Call 0911606003 or message us on WhatsApp.",
  "booked": [],
- "stats": [],
- "am": {}
+ "stats": [
+  {
+   "n": "9+",
+   "l": "Years of experience"
+  },
+  {
+   "n": "400+",
+   "l": "Weddings and events"
+  },
+  {
+   "n": "7",
+   "l": "Trusted venue partners"
+  }
+ ],
+ "am": {},
+ "tiktok": "",
+ "founder": {
+  "name": "Shimelis Tesfaye Chekol",
+  "role": "Founder & CEO",
+  "img": "img/founder.svg"
+ },
+ "partners": [
+  {
+   "name": "Sheraton Addis Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Diolopol Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Skylight Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Hilton Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Hyatt Regency Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Harmony Hotel",
+   "logo": ""
+  },
+  {
+   "name": "Friendship Park",
+   "alt": "ወዳጅነት ፓርክ",
+   "logo": ""
+  }
+ ]
 }

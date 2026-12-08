@@ -1,6 +1,15 @@
-SHIME - DEPLOY
-1. Netlify > Add new site > Deploy manually > drag this unzipped folder (or the zip).
-2. Site configuration > Environment variables: add CHAPA_SECRET_KEY (test key first).
-3. Redeploy. Open /admin.html (default password ShimeAdmin2026, change it).
-4. Edit text/prices in admin, Publish tab > download site-config.json, replace the file, redeploy.
-5. Form messages: Netlify > Forms > inquiry. Payments: Chapa dashboard > Transactions.
+SHIME WEBSITE v2 - DEPLOY
+Pages: index.html (home), about.html, plan.html (Plan Your Day), feedback.html, admin.html (CRM + settings).
+
+1. Deploy the WHOLE folder (including package.json, netlify.toml, netlify/functions and assets) to Netlify.
+   Use Git-connected deploy or "netlify deploy --prod". Customer records are stored in Netlify Blobs
+   through netlify/functions/api.mjs, which needs the dependency in package.json to be installed on deploy.
+2. Site configuration > Environment variables:
+   ADMIN_PASSWORD   (required: your admin password; default ShimeAdmin2026 is used if missing)
+   CHAPA_SECRET_KEY (for online deposits; use the test key first)
+3. Open /admin.html and sign in. Dashboard, Inquiries, Confirmed clients, Did not proceed, Testimonials and
+   Private feedback work on the live site. "Site content" tabs edit text/photos/partners; use Publish to download
+   site-config.json, replace the file and redeploy.
+4. Replace img/founder.svg with the founder's photo: upload it in Admin > Pictures, or add img/founder.jpg and set
+   "founder.img" in site-config.json. Upload partner logos in Admin > Pictures (they show as text until then).
+5. Add the real TikTok link and office address in Admin > Site content.

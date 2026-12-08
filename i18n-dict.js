@@ -48,3 +48,21 @@ window.SHIME_T={
 "Monday":"ሰኞ","Tuesday":"ማክሰኞ","Wednesday":"ረቡዕ","Thursday":"ሐሙስ","Friday":"ዓርብ","Saturday":"ቅዳሜ","Sunday":"እሑድ",
 "January":"ጃንዋሪ","February":"ፌብሩዋሪ","March":"ማርች","April":"ኤፕሪል","May":"ሜይ","June":"ጁን","July":"ጁላይ","August":"ኦገስት","September":"ሴፕቴምበር","October":"ኦክቶበር","November":"ኖቬምበር","December":"ዲሴምበር",
 "Meskerem":"መስከረም","Tikimt":"ጥቅምት","Hidar":"ኅዳር","Tahsas":"ታኅሣሥ","Tir":"ጥር","Yekatit":"የካቲት","Megabit":"መጋቢት","Miazia":"ሚያዝያ","Ginbot":"ግንቦት","Sene":"ሰኔ","Hamle":"ሐምሌ","Nehase":"ነሐሴ","Pagume":"ጳጉሜን"};
+
+// v2 additions: homepage hero, founder, partners, footer, feedback, plan page
+Object.assign(window.SHIME_T,{
+"SHIME WEDDING PLANNER + EVENTS":"ሽሜ የሠርግ አቀናባሪ + ዝግጅቶች","Shime Wedding Planner + Events":"ሽሜ የሠርግ አቀናባሪ + ዝግጅቶች",
+"Your Vision, Beautifully Brought to Life.":"ራዕይዎ፣ በውብ ሁኔታ ሕያው ሆኖ።","Wedding Planning & Event Management in Ethiopia":"በኢትዮጵያ የሠርግ ዕቅድ እና የዝግጅት አስተዳደር",
+"“Thoughtfully planned celebrations, personalized experiences, and unforgettable moments.”":"“በጥንቃቄ የታቀዱ ድግሶች፣ ለእርስዎ የተበጁ ተሞክሮዎች እና የማይረሱ ጊዜያት።”",
+"Thoughtfully planned celebrations, personalized experiences, and unforgettable moments.":"በጥንቃቄ የታቀዱ ድግሶች፣ ለእርስዎ የተበጁ ተሞክሮዎች እና የማይረሱ ጊዜያት።",
+"Explore Our Services":"አገልግሎቶቻችንን ይመልከቱ","Talk to Us":"ያነጋግሩን",
+"THE FOUNDER OF SHIME WEDDING PLANNER + EVENTS":"የሽሜ የሠርግ አቀናባሪ + ዝግጅቶች መስራች","Founder & CEO":"መስራች እና ዋና ሥራ አስፈጻሚ","Shimelis Tesfaye Chekol":"ሽመልስ ተስፋዬ ጨኮል","Read More":"ተጨማሪ ያንብቡ","→":"→",
+"With over":"በሠርግ ዕቅድ እና ዝግጅት ዘርፍ ከ","9 years of experience":"9 ዓመታት በላይ ልምድ","in the wedding planning and events industry and a portfolio of":"እና የ","400+ weddings and events":"400+ ሠርጎች እና ዝግጅቶች",
+", Shimelis Tesfaye Chekol has built Shime around a vision of exceptional celebrations, thoughtful planning, and outstanding service.":" ፖርትፎሊዮ ያለው ሽመልስ ተስፋዬ ጨኮል፣ ሽሜን ለልዩ ድግሶች፣ ለጥንቃቄ የተሞላ ዕቅድ እና ለላቀ አገልግሎት በሚል ራዕይ ገንብቷል።",
+"Read his full story":"ሙሉ ታሪኩን ያንብቡ","About Shime":"ስለ ሽሜ","Trusted partners":"የታመኑ አጋሮቻችን","Our trusted partners":"የታመኑ አጋሮቻችን","Partners":"አጋሮች","What we do":"የምናደርገው",
+"Plan Your Day":"ቀንዎን ያቅዱ","Plan your day":"ቀንዎን ያቅዱ","Feedback":"አስተያየት","Your feedback":"የእርስዎ አስተያየት","Public testimonial":"ይፋዊ ምስክርነት","Private feedback":"የግል አስተያየት","Share your experience":"ተሞክሮዎን ያካፍሉ","Kind words":"መልካም ቃላት",
+"Submit testimonial":"ምስክርነት ያስገቡ","Send privately":"በግል ላክ","Your name":"ስምዎ","Your rating":"ደረጃዎ","Your testimonial":"ምስክርነትዎ","Your feedback":"አስተያየትዎ",
+"Visit us":"ይጎብኙን","Explore":"ያስሱ","View on map":"በካርታ ይመልከቱ","WhatsApp":"ዋትስአፕ","Instagram":"ኢንስታግራም","TikTok":"ቲክቶክ","Home":"መነሻ","Gallery":"ማዕከለ ፎቶ","Packages":"ፓኬጆች",
+"Wedding date":"የሠርግ ቀን","Send inquiry":"ጥያቄ ላክ","Full name":"ሙሉ ስም","Phone":"ስልክ","Email":"ኢሜይል","Message":"መልዕክት",
+"Creativity":"ፈጠራ","Professionalism":"ሙያዊነት","Trusted relationships":"የታመኑ ግንኙነቶች","Personalized attention":"ለእርስዎ የተበጀ ትኩረት","What makes Shime different":"ሽሜን ልዩ የሚያደርገው",
+"Years of experience":"ዓመታት ልምድ","Weddings and events":"ሠርጎች እና ዝግጅቶች","Trusted venue partners":"የታመኑ የስፍራ አጋሮች","Every celebration deserves to be extraordinary.":"እያንዳንዱ ድግስ ልዩ ሊሆን ይገባዋል።"});

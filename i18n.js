@@ -24,7 +24,7 @@ function walk(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_
  document.querySelectorAll('[placeholder],[aria-label],[alt],[data-l]').forEach(e=>['placeholder','aria-label','alt','data-l'].forEach(a=>{if(!e.hasAttribute(a))return;const c=e.getAttribute(a),r=e._o&&e._o[a];
   if(lang==='am'){if(r&&c===r.tr)return;const x=conv(c,e);if(x&&x!==c){(e._o=e._o||{})[a]={o:c,tr:x};e.setAttribute(a,x)}}else if(r&&c===r.tr){e.setAttribute(a,r.o);delete e._o[a]}}))}
 const mo=new MutationObserver(()=>{if(lang!=='am'||busy)return;busy=true;mo.disconnect();walk();mo.observe(document.body,{childList:true,subtree:true,characterData:true});busy=false});
-function apply(){busy=true;mo.disconnect();document.documentElement.lang=lang;document.title=lang==='am'?tr(title0):title0;$b.querySelector('span').textContent=lang==='am'?'EN':'አማ';walk();mo.observe(document.body,{childList:true,subtree:true,characterData:true});busy=false}
-const $b=document.getElementById('lang');$b.onclick=()=>{lang=lang==='am'?'en':'am';localStorage.shime_lang=lang;apply()};apply();
-const rd=setInterval(()=>{if(typeof C==='undefined'||!C)return;clearInterval(rd);Object.assign(T,C.am||{});if(lang==='am'){lang='en';apply();lang='am';apply()}},100);
+function apply(){busy=true;mo.disconnect();document.documentElement.lang=lang;document.title=lang==='am'?tr(title0):title0;if($b)$b.querySelector('span').textContent=lang==='am'?'EN':'አማ';walk();mo.observe(document.body,{childList:true,subtree:true,characterData:true});busy=false}
+let $b=null;apply();
+const rd=setInterval(()=>{if(typeof C==='undefined'||!C)return;clearInterval(rd);$b=document.getElementById('lang');if($b)$b.onclick=()=>{lang=lang==='am'?'en':'am';localStorage.shime_lang=lang;apply()};Object.assign(T,C.am||{});apply();if(lang==='am'){lang='en';apply();lang='am';apply()}},100);
 })();
