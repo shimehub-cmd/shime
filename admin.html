@@ -73,7 +73,7 @@ async function pushLive(){const U=async d=>typeof d==='string'&&d.startsWith('da
  const F=C.founder||{};if(/^data:image\//.test(F.img||''))await api('founder',{img:F.img,name:F.name,role:F.role});
  await api('cfg',{cfg:JSON.parse(JSON.stringify(C,(k,v)=>k==='img'&&/^data:/.test(v)?undefined:v))})}
 async function save(q){const say=m=>{if(q&&$('ps'))$('ps').textContent=m;else alert(m)};if(q&&$('ps'))$('ps').textContent='Saving…';grab();let ok=false;try{localStorage.shime_cfg=JSON.stringify(C);ok=true}catch(e){}
- if(!SRV){say(ok?'Saved in this browser only. The live backend is not connected, so visitors will not see it. Sign out and sign in again, and check the site is deployed on Netlify with the functions folder.':'Too many or too large photos to store. Remove some pictures.');return}
+ if(!SRV){say(ok?'Saved in this browser only. The live backend is not connected, so visitors will not see it. Sign out and sign in again, and check that the Render service is running and GITHUB_TOKEN / DATA_REPO are set.':'Too many or too large photos to store. Remove some pictures.');return}
  try{await pushLive();try{localStorage.shime_cfg=JSON.stringify(C)}catch(e){}ri();say('Saved and live on the website now. Refresh the site to see it.')}catch(e){say('Could not publish live: '+e.message+(ok?' (your edits are still saved in this browser)':''))}}
 const autoSave=()=>save(1);
 let TK=[];

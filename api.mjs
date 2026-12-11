@@ -1,5 +1,5 @@
 // Shime CRM + feedback API. Data lives in Netlify Blobs. Admin actions need the ADMIN_PASSWORD env variable.
-import { getStore } from "@netlify/blobs";
+import { getStore } from "../../storage.mjs";
 import { createHash } from "node:crypto";
 const J = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const KIND = { inquiry: "inq", testimonial: "tm", private: "fb" };
@@ -13,7 +13,7 @@ async function all(store, prefix) {
   return rows.filter(Boolean).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 }
 export default async (req) => {
-  const store = getStore({ name: "shime", consistency: "strong" });
+  const store = getStore();
   try {
     if (req.method === "GET") {
       const q = new URL(req.url).searchParams.get("a");

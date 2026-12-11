@@ -54,3 +54,17 @@ Set in Netlify > Environment variables, then redeploy:
   site-config.json > socialPosts > tiktok and the site reads each video's real thumbnail/title from TikTok oEmbed.
 Also set "facebook" (page link) and "tiktok" (profile link) in site-config.json or Admin > Site content.
 Results are cached ~30 minutes. A platform that is not set up is skipped; the section falls back to the old tiles.
+
+--- v14: RENDER (free plan) + GITHUB ---
+The site now runs as one Node web service (server.mjs) that serves the pages AND the API. Photos and settings you change
+in Admin are saved as files in a separate PRIVATE GitHub repo (Render's free disk is erased on every restart), so no paid
+database is needed and no redeploy happens when you change a photo.
+1. GitHub: create a NEW PRIVATE repo, e.g. shime-data (tick "Add a README"). Then Settings > Developer settings >
+   Fine-grained tokens > Generate: repository access = only shime-data, permission "Contents: Read and write". Copy the token.
+2. Render: New > Web Service > connect the website repo. Build command: npm install   Start command: node server.mjs   Plan: Free.
+3. Render > Environment, add: ADMIN_PASSWORD, GITHUB_TOKEN (the token), DATA_REPO (yourname/shime-data), SITE_URL
+   (https://events.shimehub.online), and optionally CHAPA_SECRET_KEY, INSTAGRAM_ACCESS_TOKEN, FACEBOOK_PAGE_ID, FACEBOOK_PAGE_TOKEN.
+4. Open https://events.shimehub.online/healthz  ->  it must say "ok github". If it says "ok local", GITHUB_TOKEN/DATA_REPO are missing.
+5. Free plan sleeps after 15 min idle (first visit then takes ~30s). Fix for free: create a free uptimerobot.com monitor
+   for https://events.shimehub.online/healthz every 5 minutes.
+6. Admin > Pictures: Replace / Add / Delete save automatically and go live at once. Do not commit photos to the website repo.

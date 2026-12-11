@@ -1,1 +1,14 @@
-{"name":"shime-website","version":"2.0.0","private":true,"dependencies":{"@netlify/blobs":"^8.1.0"}}
+{
+ "name": "shime-website",
+ "version": "3.0.0",
+ "private": true,
+ "engines": {
+  "node": ">=18"
+ },
+ "scripts": {
+  "start": "node server.mjs"
+ },
+ "dependencies": {
+  "express": "^4.19.2"
+ }
+}

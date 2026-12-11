@@ -2,9 +2,9 @@
 const R=(s,b)=>({statusCode:s,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 exports.handler=async(e)=>{
   if(e.httpMethod!=='POST')return R(405,{error:'POST only'});
-  const key=process.env.CHAPA_SECRET_KEY; if(!key)return R(500,{error:'CHAPA_SECRET_KEY is not set in Netlify environment variables.'});
+  const key=process.env.CHAPA_SECRET_KEY; if(!key)return R(500,{error:'CHAPA_SECRET_KEY is not set in the Render environment variables.'});
   try{
-    const b=JSON.parse(e.body||'{}'), site=process.env.URL||('https://'+e.headers.host);
+    const b=JSON.parse(e.body||'{}'), site=process.env.SITE_URL||('https://'+e.headers.host);
     const cfg=await (await fetch(site+'/site-config.json')).json();
     const p=(cfg.packages||[]).find(x=>x.id===b.package); if(!p||p.pay===false||!(+p.deposit>0))return R(400,{error:'Online deposit is not available for this package'});
     const tx_ref='shime-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
