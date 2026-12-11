@@ -50,9 +50,18 @@ onReady(()=>{const hs=document.getElementById('hs');if(!hs)return;
 
 onReady(()=>{const r=document.getElementById('reelg');if(!r)return;
  const all=(C.gallery||[]).map(GI);RL=(C.reels||[]).map(GI).filter(x=>x.src);if(!RL.length)RL=all.filter(x=>isV(x.src));
- const ig=C.instagram||'#',tk=C.tiktok||'https://www.tiktok.com/search?q='+encodeURIComponent('shime wedding planner');$('#rig').href=ig;$('#rtk').href=tk;
- const cap=(x,i)=>`<span class="rc"><small>REEL · ${String(i+1).padStart(2,'0')}</small><b>${esc(x.title||'Shime moment')}</b></span>`;
- if(RL.length)r.innerHTML=RL.slice(0,8).map((x,i)=>`<button type="button" class="rl" data-r="${i}" aria-label="Play reel ${i+1}"><video src="${esc(x.src)}#t=0.1"${x.poster?` poster="${esc(x.poster)}"`:''} muted playsinline loop preload="metadata"></video><span class="pl" aria-hidden="true">▶</span>${cap(x,i)}</button>`).join('');
- else r.innerHTML=all.filter(x=>!isV(x.src)).slice(0,4).map((x,i)=>`<a class="rl" href="${esc(ig)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${cap({title:'Watch on Instagram'},i)}</a>`).join('')});
+ const PL={instagram:{n:'Instagram',u:C.instagram||'#'},tiktok:{n:'TikTok',u:C.tiktok||'https://www.tiktok.com/search?q='+encodeURIComponent('shime wedding planner')},facebook:{n:'Facebook',u:C.facebook||''}};
+ $('#rig').href=PL.instagram.u;$('#rtk').href=PL.tiktok.u;if(PL.facebook.u){$('#rfb').href=PL.facebook.u;$('#rfb').hidden=false}
+ const cap=(sm,t)=>`<span class="rc"><small>${esc(sm)}</small><b>${esc(t)}</b></span>`,ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k==='instagram'?'ig':k==='tiktok'?'tt':'fb']}</svg>`;
+ const local=()=>{ // fallback while no live posts are available
+  if(RL.length)r.innerHTML=RL.slice(0,8).map((x,i)=>`<button type="button" class="rl" data-r="${i}" aria-label="Play reel ${i+1}"><video src="${esc(x.src)}#t=0.1"${x.poster?` poster="${esc(x.poster)}"`:''} muted playsinline loop preload="metadata"></video><span class="pl" aria-hidden="true">▶</span>${cap('REEL · '+String(i+1).padStart(2,'0'),x.title||'Shime moment')}</button>`).join('');
+  else{const ks=['instagram','tiktok','facebook'].filter(k=>PL[k].u);r.innerHTML=all.filter(x=>!isV(x.src)).slice(0,4).map((x,i)=>{const k=ks[i%ks.length];return `<a class="rl" href="${esc(PL[k].u)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${cap('REEL · '+String(i+1).padStart(2,'0'),'Watch on '+PL[k].n)}</a>`}).join('')}};
+ local();
+ fetch('/api/social').then(x=>x.ok?x.json():Promise.reject()).then(d=>{const L=(d.items||[]);if(!L.length)return;
+  const draw=f=>{r.innerHTML=L.filter(x=>f==='all'||x.platform===f).map((x,i)=>`<a class="rl" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Watch on ${PL[x.platform].n}"><img src="${esc(x.thumb)}" alt="${esc(x.caption||'Shime wedding video')}" loading="lazy" referrerpolicy="no-referrer"><span class="pl" aria-hidden="true">▶</span><span class="pb">${ic(x.platform)}${PL[x.platform].n}</span>${cap(x.caption||('REEL · '+String(i+1).padStart(2,'0')),'Watch on '+PL[x.platform].n)}</a>`).join('')};
+  const ps=['all',...['instagram','tiktok','facebook'].filter(k=>L.some(x=>x.platform===k))],f=$('#rf');
+  if(ps.length>2){f.hidden=false;f.innerHTML=ps.map((k,i)=>`<button type="button" data-f="${k}" class="${i?'':'on'}">${k==='all'?'All':PL[k].n}</button>`).join('');
+   f.onclick=e=>{const b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));draw(b.dataset.f)}}
+  draw('all')}).catch(()=>{})});
 const hv=(e,on)=>{const t=e.target.closest&&e.target.closest('.gi,.rl');if(!t||t.contains(e.relatedTarget))return;const v=t.querySelector('video');if(v)on?v.play().catch(()=>{}):v.pause()};
 document.addEventListener('mouseover',e=>hv(e,1));document.addEventListener('mouseout',e=>hv(e,0));

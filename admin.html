@@ -47,7 +47,7 @@ input,select,textarea{font-size:16px}</style></head><body>
 <script>
 const $=id=>document.getElementById(id);let C={},tgt;
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const K={brand:'Business name',phone:'Phone 1',phone2:'Phone 2',email:'Email',address:'Office location',instagram:'Instagram link',tiktok:'TikTok link (leave empty until you have one)',whatsapp:'WhatsApp number (international, no +)',waMsg:'WhatsApp starting message',announce:'Top bar announcement'};
+const K={brand:'Business name',phone:'Phone 1',phone2:'Phone 2',email:'Email',address:'Office location',instagram:'Instagram link',tiktok:'TikTok link (leave empty until you have one)',facebook:'Facebook page link',whatsapp:'WhatsApp number (international, no +)',waMsg:'WhatsApp starting message',announce:'Top bar announcement'};
 const pw=()=>atob(localStorage.shime_pw||btoa('ShimeAdmin2026'));
 const toT=(a,x,y)=>(a||[]).map(i=>i[x]+' :: '+i[y]).join('\n'),fromT=(t,x,y)=>t.split('\n').filter(l=>l.includes('::')).map(l=>{const[a,...b]=l.split('::');return{[x]:a.trim(),[y]:b.join('::').trim()}});
 const API='/api/shime';let KEY='',SRV=false,DEFPW=false;

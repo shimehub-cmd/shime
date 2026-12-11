@@ -45,3 +45,12 @@ Trusted partners carousel added to the home page (same logos as Services, edited
 Gallery page: even 4:5 grid, All/Photos/Videos filter, Show more after 12. Lightbox plays videos.
 Home: Reels section (Admin > Pictures > Reels; until reels are added it shows photo tiles linking to Instagram),
 "Tell us about your day" inquiry form, Trusted partners.
+
+--- v13 --- Live social feed on the home Reels section (Instagram, TikTok, Facebook) via netlify/functions/social.mjs (/api/social).
+Set in Netlify > Environment variables, then redeploy:
+  INSTAGRAM_ACCESS_TOKEN  long-lived token (Instagram API with Instagram Login; account must be Business/Creator)
+  FACEBOOK_PAGE_ID + FACEBOOK_PAGE_TOKEN  (Page access token with pages_read_engagement)
+  TIKTOK_ACCESS_TOKEN  optional (TikTok Display API, scope video.list). Without it, paste TikTok video links into
+  site-config.json > socialPosts > tiktok and the site reads each video's real thumbnail/title from TikTok oEmbed.
+Also set "facebook" (page link) and "tiktok" (profile link) in site-config.json or Admin > Site content.
+Results are cached ~30 minutes. A platform that is not set up is skipped; the section falls back to the old tiles.

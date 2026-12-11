@@ -58,7 +58,7 @@ Object.assign(window.SHIME_T,{
 "Explore Our Services":"አገልግሎቶቻችንን ይመልከቱ","Talk to Us":"ያነጋግሩን",
 "THE FOUNDER OF SHIME WEDDING PLANNER + EVENTS":"የሽሜ የሠርግ አቀናባሪ + ዝግጅቶች መስራች","Founder & CEO":"መስራች እና ዋና ሥራ አስፈጻሚ","Shimelis Tesfaye Chekol":"ሽመልስ ተስፋዬ ጨኮል","Read More":"ተጨማሪ ያንብቡ","→":"→",
 "With over":"በሠርግ ዕቅድ እና ዝግጅት ዘርፍ ከ","15 years of experience":"15 ዓመታት በላይ ልምድ","in the wedding planning and events industry and a portfolio of":"እና የ","2,000+ weddings and events":"2,000+ ሠርጎች እና ዝግጅቶች",
-", Shimelis Tesfaye Chekol has built Shime around a vision of exceptional celebrations, thoughtful planning, and outstanding service.":" ፖርትፎሊዮ ያለው ሽመልስ ተስፋዬ ጨኮል፣ ሽሜን ለልዩ ድግሶች፣ ለጥንቃቄ የተሞላ ዕቅድ እና ለላቀ አገልግሎት በሚል ራዕይ ገንብቷል።",
+", Shimelis Tesfaye Chekol has built Shime Wedding Planner + Events around a vision of exceptional celebrations, thoughtful planning, and outstanding service.":" ፖርትፎሊዮ ያለው ሽመልስ ተስፋዬ ጨኮል፣ ሽሜ የሠርግ አቀናባሪ + ዝግጅቶችን ለልዩ ድግሶች፣ ለጥንቃቄ የተሞላ ዕቅድ እና ለላቀ አገልግሎት በሚል ራዕይ ገንብቷል።",
 "Read his full story":"ሙሉ ታሪኩን ያንብቡ","About Shime":"ስለ ሽሜ","Trusted partners":"የታመኑ አጋሮቻችን","Our trusted partners":"የታመኑ አጋሮቻችን","Partners":"አጋሮች","What we do":"የምናደርገው",
 "Plan Your Day":"ቀንዎን ያቅዱ","Plan your day":"ቀንዎን ያቅዱ","Feedback":"አስተያየት","Your feedback":"የእርስዎ አስተያየት","Public testimonial":"ይፋዊ ምስክርነት","Private feedback":"የግል አስተያየት","Share your experience":"ተሞክሮዎን ያካፍሉ","Kind words":"መልካም ቃላት",
 "Submit testimonial":"ምስክርነት ያስገቡ","Send privately":"በግል ላክ","Your name":"ስምዎ","Your rating":"ደረጃዎ","Your testimonial":"ምስክርነትዎ","Your feedback":"አስተያየትዎ",
