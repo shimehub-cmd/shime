@@ -18,3 +18,8 @@ Pages: index.html (home), about.html, plan.html (Plan Your Day), feedback.html, 
 Palette: plum, rose and sage (CSS variables at top of assets/site.css). Header: true glassmorphism (backdrop blur + hairline borders).
 Admin: sidebar navigation, analytics dashboard (live refresh every 20s, sample-data preview), Bookings calendar (block dates),
 Founder profile (upload photo, save and publish live through the backend, no redeploy), Security (sign out, full JSON backup).
+
+--- v4 updates ---
+Palette: logo gold (#D5AC36) with ivory white and warm espresso ink. Gold is for fills/accents; text on gold uses ink (7.8:1) and gold text on light uses deep gold #8A6A12 (5:1).
+Separate pages: index, about, services, gallery, packages (with FAQ + quote form), plan, reviews, contact (+ feedback). Header: Home, About, Services, Gallery, Packages, Plan Your Day, Reviews, Contact.
+Admin: sample data is ON by default in every tab (banner at top, "Use real data" to switch). Edits are disabled while sample data is shown.
