@@ -1,5 +1,6 @@
 // Shime CRM + feedback API. Data lives in Netlify Blobs. Admin actions need the ADMIN_PASSWORD env variable.
 import { getStore } from "@netlify/blobs";
+import { createHash } from "node:crypto";
 const J = (s, b) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const KIND = { inquiry: "inq", testimonial: "tm", private: "fb" };
 const cut = (v, n) => String(v ?? "").trim().slice(0, n);
@@ -16,6 +17,13 @@ export default async (req) => {
   try {
     if (req.method === "GET") {
       const q = new URL(req.url).searchParams.get("a");
+      if (q === "config") return J(200, (await store.get("cfg/site", { type: "json" })) || {});
+      if (q === "img") {                                   // pictures uploaded from Admin > Pictures
+        const id = (new URL(req.url).searchParams.get("id") || "").replace(/[^a-f0-9]/g, "").slice(0, 40);
+        const im = id && await store.get("imgs/" + id, { type: "json" });
+        if (!im) return new Response("Not found", { status: 404 });
+        return new Response(Buffer.from(im.d, "base64"), { status: 200, headers: { "Content-Type": im.t, "Cache-Control": "public, max-age=31536000, immutable" } });
+      }
       if (q === "founder") return J(200, (await store.get("cfg/founder", { type: "json" })) || {});
       if (q !== "testimonials") return J(400, { error: "Unknown request" });
       const list = (await all(store, "tm/")).filter(t => t.status === "approved").map(t => ({ n: t.name, q: t.message, r: t.rating, e: t.event }));
@@ -43,6 +51,23 @@ export default async (req) => {
     if (!okPw(req.headers.get("x-admin-key"))) return J(401, { error: "Wrong password" });
     if (b.op === "ping") return J(200, { ok: true, defaultPassword: !process.env.ADMIN_PASSWORD });
     if (b.op === "list") return J(200, { inquiries: await all(store, "inq/"), testimonials: await all(store, "tm/"), feedback: await all(store, "fb/") });
+    if (b.op === "image") {                                  // store one picture, return its public URL
+      const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.data || ""));
+      if (!m || m[2].length > 3500000) return J(400, { error: "Photo is not valid or too large." });
+      const id = createHash("sha1").update(m[2]).digest("hex");
+      await store.setJSON("imgs/" + id, { t: m[1], d: m[2] });
+      return J(200, { ok: true, url: "/api/shime?a=img&id=" + id });
+    }
+    if (b.op === "cfg") {                                    // publish site settings live (no redeploy)
+      const c = b.cfg;
+      if (!c || typeof c !== "object" || Array.isArray(c)) return J(400, { error: "Invalid settings." });
+      delete c.chapaPublic;
+      if (c.founder && /^data:/.test(c.founder.img || "")) delete c.founder.img;   // founder photo is stored by the founder op
+      const txt = JSON.stringify(c);
+      if (/data:image\//.test(txt) || txt.length > 900000) return J(400, { error: "Settings still contain unsaved pictures or are too large." });
+      await store.setJSON("cfg/site", c);
+      return J(200, { ok: true });
+    }
     if (b.op === "founder") {
       const img = String(b.img || "");
       if (img.length > 2500000 || (img && !/^data:image\/(jpeg|png|webp);base64,/.test(img) && !/^img\//.test(img))) return J(400, { error: "Photo is not valid or too large." });
