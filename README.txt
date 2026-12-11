@@ -40,3 +40,8 @@ padding, flex). Cards renamed to "shc".
 
 --- v11 --- Home: Gallery carousel now full width; Services and Packages cards sit side by side under it (stacked on phones).
 Trusted partners carousel added to the home page (same logos as Services, edited in Admin).
+
+--- v12 --- Gallery takes videos (Admin > Pictures > Add gallery video: put the .mp4 in the img folder, then add its path).
+Gallery page: even 4:5 grid, All/Photos/Videos filter, Show more after 12. Lightbox plays videos.
+Home: Reels section (Admin > Pictures > Reels; until reels are added it shows photo tiles linking to Instagram),
+"Tell us about your day" inquiry form, Trusted partners.

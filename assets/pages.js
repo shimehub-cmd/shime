@@ -1,6 +1,6 @@
 if(typeof dlg==='undefined')window.dlg=NOEL;
 
-let gi=0;
+let gi=0,GL=[],RL=[],LB=[];const GI=x=>typeof x==='string'?{src:x}:(x||{}),isV=s=>/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s||'')||/^data:video/.test(s||'');
 onReady(async()=>{
  $('#hero').style.backgroundImage=`linear-gradient(0deg,#15110af5 12%,#15110ab0 55%,#15110a50 100%),url("${C.hero}")`;
  const F=C.founder||{};$('#fimg').src=F.img||'img/founder.svg';if(F.name)$('#fname').textContent=F.name;if(F.role)$('#frole').textContent=F.role;fetch('/api/shime?a=founder').then(r=>r.json()).then(f=>{if(f.img)$('#fimg').src=f.img;if(f.name)$('#fname').textContent=f.name;if(f.role)$('#frole').textContent=f.role}).catch(()=>{});
@@ -9,7 +9,7 @@ onReady(async()=>{
  $('#ce').innerHTML=`<small>Email</small>${esc(C.email)}`;$('#ce').href='mailto:'+C.email;$('#cw').href='https://wa.me/'+C.whatsapp;
  $('#svc').innerHTML=(C.services||[]).map(s=>`<li><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('');
  $('#pg').innerHTML=partnerTiles(C.partners);
- $('#gal').innerHTML=(C.gallery||[]).map((s,i)=>`<img src="${s}" data-i="${i}" alt="Shime wedding photo ${i+1}" loading="lazy">`).join('');
+ GL=(C.gallery||[]).map(GI).filter(g=>g.src);if(!GL.some(g=>isV(g.src)))$('#gf').hidden=true;galDraw('a');
  const sp=C.showPrices!==false;
  $('#pk').innerHTML=C.packages.map((p,i)=>{const pay=p.pay!==false&&+p.deposit>0,pr=sp&&p.showPrice!==false&&+p.price>0;
   return `<div class="card ${i==1?'f':''}"><h3>${esc(p.name)}</h3><div class="price">${pr?'from '+fmt(p.price,C.currency):'Custom quote'}</div>${pay?`<small>Deposit ${fmt(p.deposit,C.currency)}</small>`:''}<ul>${p.items.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -23,13 +23,14 @@ onReady(async()=>{
   try{const v=await (await fetch('/.netlify/functions/chapa-verify?tx_ref='+q)).json();n.textContent=v.status==='success'?'Payment received. Thank you, we will contact you within 24 hours.':'Payment status: '+(v.status||'unknown')+'. Contact us if you were charged.'}catch(e){n.textContent='Could not confirm payment. Contact us with reference '+q}}
 });
 function partnerTiles(a){const one=(a||[]).map(p=>`<div class="pt">${p.logo?`<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`:`<span class="wm">${esc(p.name)}</span>`}${p.alt?`<small>${esc(p.alt)}</small>`:''}</div>`).join('');return one+one}
-const lb=$('#lb');function openLb(i){gi=(i+C.gallery.length)%C.gallery.length;$('#lb img').src=C.gallery[gi];$('#lc').textContent=(gi+1)+' / '+C.gallery.length;lb.classList.add('o');document.body.style.overflow='hidden'}
-function closeLb(){lb.classList.remove('o');document.body.style.overflow=''}
+function galDraw(f){let n=0;$('#gal').innerHTML=GL.map((g,i)=>{const v=isV(g.src);if(f==='p'&&v||f==='v'&&!v)return'';n++;return `<button type="button" class="gi${n>12?' hid':''}" data-g="${i}" aria-label="Open ${v?'video':'photo'} ${i+1}">${v?`<video src="${esc(g.src)}#t=0.1"${g.poster?` poster="${esc(g.poster)}"`:''} muted playsinline loop preload="metadata"></video><span class="pl" aria-hidden="true">▶</span>`:`<img src="${esc(g.src)}" alt="${esc(g.title||'Shime wedding photo '+(i+1))}" loading="lazy">`}</button>`}).join('');$('#gmore').hidden=n<=12}
+const lb=$('#lb');function openLb(i,L){if(L)LB=L;if(!LB.length)return;gi=(i+LB.length)%LB.length;const g=LB[gi];$('#lbm').innerHTML=isV(g.src)?`<video src="${esc(g.src)}" controls autoplay playsinline></video>`:`<img src="${esc(g.src)}" alt="">`;$('#lc').textContent=(gi+1)+' / '+LB.length;lb.classList.add('o');document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('o');$('#lbm').innerHTML='';document.body.style.overflow=''}
 $('#lx').onclick=closeLb;$('#lp').onclick=()=>openLb(gi-1);$('#ln').onclick=()=>openLb(gi+1);lb.onclick=e=>{if(e.target===lb)closeLb()};
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('o'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(gi-1);if(e.key==='ArrowRight')openLb(gi+1)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]'),g=e.target.closest('#gal img'),a=e.target.closest('[data-q]');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]'),g=e.target.closest('#gal [data-g]'),fb=e.target.closest('#gf button'),rb=e.target.closest('#reelg [data-r]'),a=e.target.closest('[data-q]');
  if(b){const p=C.packages.find(x=>x.id===b.dataset.id);dlg.pk=p.id;$('#pt').textContent=p.name+' package';$('#pa').textContent='Deposit: '+fmt(p.deposit,C.currency);$('#pe').textContent='';dlg.showModal()}
- if(g)openLb(+g.dataset.i);if(a){$('#ipk').value=a.dataset.q;$('#imsg').value='I would like a quote for the '+a.dataset.q+' package.'}});
+ if(g)openLb(+g.dataset.g,GL);if(rb)openLb(+rb.dataset.r,RL);if(fb){document.querySelectorAll('#gf button').forEach(x=>x.classList.toggle('on',x===fb));galDraw(fb.dataset.f)}if(e.target.closest('#gmore')){document.querySelectorAll('#gal .hid').forEach(x=>x.classList.remove('hid'));$('#gmore').hidden=true}if(a){$('#ipk').value=a.dataset.q;$('#imsg').value='I would like a quote for the '+a.dataset.q+' package.'}});
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 $('#pay').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.package=dlg.pk;$('#pe').textContent='Opening Chapa…';
  try{const d=await (await fetch('/.netlify/functions/chapa-init',{method:'POST',body:JSON.stringify(f)})).json();if(d.checkout_url)location.href=d.checkout_url;else $('#pe').textContent=d.error||'Payment could not start.'}catch(x){$('#pe').textContent='Network error. Try again.'}};
@@ -40,9 +41,18 @@ $('#inq').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#ok'),b=$(
  catch(x){m.className='fm bad';m.textContent='Could not send right now. Please call or message us on WhatsApp.'}b.disabled=false};
 
 onReady(()=>{const hs=document.getElementById('hs');if(!hs)return;
- const G=(C.gallery||[]).slice(0,10);hs.innerHTML=G.map((s,i)=>`<i class="${i?'':'on'}" style="background-image:url('${s}')"></i>`).join('');
+ const G=(C.gallery||[]).map(GI).filter(g=>g.src&&!isV(g.src)).map(g=>g.src).slice(0,10);hs.innerHTML=G.map((s,i)=>`<i class="${i?'':'on'}" style="background-image:url('${s}')"></i>`).join('');
  const hd=document.getElementById('hd'),sl=[...hs.children];let k=0,t;hd.innerHTML=G.map((_,i)=>`<button type="button" class="${i?'':'on'}" aria-label="Photo ${i+1}"></button>`).join('');const dt=[...hd.children];
  const go=n=>{k=(n+sl.length)%sl.length;sl.forEach((e,i)=>e.classList.toggle('on',i===k));dt.forEach((e,i)=>e.classList.toggle('on',i===k))},run=()=>{clearInterval(t);if(sl.length>1)t=setInterval(()=>go(k+1),3800)};
  dt.forEach((b,i)=>b.onclick=()=>{go(i);run()});const card=document.getElementById('hg');card.onmouseenter=()=>clearInterval(t);card.onmouseleave=run;run();
  document.getElementById('hsv').innerHTML=(C.services||[]).slice(0,3).map(s=>`<li><b>${esc(s.t)}</b><small>${esc(s.d)}</small></li>`).join('');
  const sp=C.showPrices!==false;document.getElementById('hpk').innerHTML=(C.packages||[]).slice(0,3).map(p=>`<li><b>${esc(p.name)}</b><em>${sp&&p.showPrice!==false&&+p.price>0?'from '+fmt(p.price,C.currency):'Custom quote'}</em></li>`).join('')});
+
+onReady(()=>{const r=document.getElementById('reelg');if(!r)return;
+ const all=(C.gallery||[]).map(GI);RL=(C.reels||[]).map(GI).filter(x=>x.src);if(!RL.length)RL=all.filter(x=>isV(x.src));
+ const ig=C.instagram||'#',tk=C.tiktok||'https://www.tiktok.com/search?q='+encodeURIComponent('shime wedding planner');$('#rig').href=ig;$('#rtk').href=tk;
+ const cap=(x,i)=>`<span class="rc"><small>REEL · ${String(i+1).padStart(2,'0')}</small><b>${esc(x.title||'Shime moment')}</b></span>`;
+ if(RL.length)r.innerHTML=RL.slice(0,8).map((x,i)=>`<button type="button" class="rl" data-r="${i}" aria-label="Play reel ${i+1}"><video src="${esc(x.src)}#t=0.1"${x.poster?` poster="${esc(x.poster)}"`:''} muted playsinline loop preload="metadata"></video><span class="pl" aria-hidden="true">▶</span>${cap(x,i)}</button>`).join('');
+ else r.innerHTML=all.filter(x=>!isV(x.src)).slice(0,4).map((x,i)=>`<a class="rl" href="${esc(ig)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="" loading="lazy"><span class="pl" aria-hidden="true">▶</span>${cap({title:'Watch on Instagram'},i)}</a>`).join('')});
+const hv=(e,on)=>{const t=e.target.closest&&e.target.closest('.gi,.rl');if(!t||t.contains(e.relatedTarget))return;const v=t.querySelector('video');if(v)on?v.play().catch(()=>{}):v.pause()};
+document.addEventListener('mouseover',e=>hv(e,1));document.addEventListener('mouseout',e=>hv(e,0));
