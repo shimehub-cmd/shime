@@ -25,3 +25,7 @@ Separate pages: index, about, services, gallery, packages (with FAQ + quote form
 Admin: sample data is ON by default in every tab (banner at top, "Use real data" to switch). Edits are disabled while sample data is shown.
 
 --- v5 --- Cleaner glass header (readable on every page, bar hides on scroll), plan/feedback content no longer sits under the header, admin sample-data switch in sidebar (real mode shows empty states, never stale demo records).
+
+--- v6 --- Removed the ivory strip behind the header on Plan/Feedback (page now starts with a photo hero); tile + hero images fixed (CSS url() in variables resolved to the wrong folder); home tiles use blurred glass panels over photos.
+
+--- v7 --- Footer credit 'Developed by Addis Software' (phone: call +251940182503, computer: email leoulnigussu@gmail.com).
