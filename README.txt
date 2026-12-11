@@ -31,3 +31,5 @@ Admin: sample data is ON by default in every tab (banner at top, "Use real data"
 --- v7 --- Footer credit 'Developed by Addis Software' (phone: call +251940182503, computer: email leoulnigussu@gmail.com).
 
 --- v8 --- Home page: one 'Discover Shime' showcase combining a self-playing Gallery carousel, Services sample and Packages sample (glass cards). Separate pages remain in the menu.
+
+--- v9 --- Developer credit button reduced to about half size.
