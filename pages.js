@@ -38,3 +38,11 @@ $('#inq').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#ok'),b=$(
  b.disabled=true;m.textContent='Sending…';const d=Object.fromEntries(new FormData(f));
  try{await post('inquiry',d);f.reset();m.className='fm ok';m.textContent='Thank you. We will reply within 24 hours.'}
  catch(x){m.className='fm bad';m.textContent='Could not send right now. Please call or message us on WhatsApp.'}b.disabled=false};
+
+onReady(()=>{const hs=document.getElementById('hs');if(!hs)return;
+ const G=(C.gallery||[]).slice(0,10);hs.innerHTML=G.map((s,i)=>`<i class="${i?'':'on'}" style="background-image:url('${s}')"></i>`).join('');
+ const hd=document.getElementById('hd'),sl=[...hs.children];let k=0,t;hd.innerHTML=G.map((_,i)=>`<button type="button" class="${i?'':'on'}" aria-label="Photo ${i+1}"></button>`).join('');const dt=[...hd.children];
+ const go=n=>{k=(n+sl.length)%sl.length;sl.forEach((e,i)=>e.classList.toggle('on',i===k));dt.forEach((e,i)=>e.classList.toggle('on',i===k))},run=()=>{clearInterval(t);if(sl.length>1)t=setInterval(()=>go(k+1),3800)};
+ dt.forEach((b,i)=>b.onclick=()=>{go(i);run()});const card=document.getElementById('hg');card.onmouseenter=()=>clearInterval(t);card.onmouseleave=run;run();
+ document.getElementById('hsv').innerHTML=(C.services||[]).slice(0,3).map(s=>`<li><b>${esc(s.t)}</b><small>${esc(s.d)}</small></li>`).join('');
+ const sp=C.showPrices!==false;document.getElementById('hpk').innerHTML=(C.packages||[]).slice(0,3).map(p=>`<li><b>${esc(p.name)}</b><em>${sp&&p.showPrice!==false&&+p.price>0?'from '+fmt(p.price,C.currency):'Custom quote'}</em></li>`).join('')});
