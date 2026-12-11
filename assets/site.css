@@ -211,3 +211,9 @@ main:not(.home)>section:first-child{padding-top:150px}
 .dv1{font-size:9px;letter-spacing:.26em}
 .dv2{font-size:clamp(16px,2.2vw,18px)}
 .dv3{font-size:7.5px;margin-top:1px}
+
+/* ===== v11 home: full-width gallery, services + packages below ===== */
+.show{grid-template-columns:1fr 1fr}
+.shc.g{grid-column:1/-1;grid-row:auto;min-height:clamp(420px,62vh,640px)}
+.shc.g .gl{max-width:560px}
+@media(max-width:900px){.show{grid-template-columns:1fr}.shc.g{min-height:460px}.shc.g .gl{max-width:none}}

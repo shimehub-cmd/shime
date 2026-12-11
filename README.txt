@@ -37,3 +37,6 @@ Admin: sample data is ON by default in every tab (banner at top, "Use real data"
 --- v10 --- Fixed: page froze on scroll with a white strip on the side. The home showcase cards used the class "sc",
 which is the same class the script adds to <body> on scroll, so the body picked up the card styles (overflow hidden,
 padding, flex). Cards renamed to "shc".
+
+--- v11 --- Home: Gallery carousel now full width; Services and Packages cards sit side by side under it (stacked on phones).
+Trusted partners carousel added to the home page (same logos as Services, edited in Admin).
