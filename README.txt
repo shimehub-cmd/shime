@@ -29,3 +29,5 @@ Admin: sample data is ON by default in every tab (banner at top, "Use real data"
 --- v6 --- Removed the ivory strip behind the header on Plan/Feedback (page now starts with a photo hero); tile + hero images fixed (CSS url() in variables resolved to the wrong folder); home tiles use blurred glass panels over photos.
 
 --- v7 --- Footer credit 'Developed by Addis Software' (phone: call +251940182503, computer: email leoulnigussu@gmail.com).
+
+--- v8 --- Home page: one 'Discover Shime' showcase combining a self-playing Gallery carousel, Services sample and Packages sample (glass cards). Separate pages remain in the menu.
