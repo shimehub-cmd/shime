@@ -15,7 +15,9 @@ export default async (req) => {
   const store = getStore({ name: "shime", consistency: "strong" });
   try {
     if (req.method === "GET") {
-      if (new URL(req.url).searchParams.get("a") !== "testimonials") return J(400, { error: "Unknown request" });
+      const q = new URL(req.url).searchParams.get("a");
+      if (q === "founder") return J(200, (await store.get("cfg/founder", { type: "json" })) || {});
+      if (q !== "testimonials") return J(400, { error: "Unknown request" });
       const list = (await all(store, "tm/")).filter(t => t.status === "approved").map(t => ({ n: t.name, q: t.message, r: t.rating, e: t.event }));
       return J(200, { testimonials: list });
     }
@@ -41,6 +43,12 @@ export default async (req) => {
     if (!okPw(req.headers.get("x-admin-key"))) return J(401, { error: "Wrong password" });
     if (b.op === "ping") return J(200, { ok: true, defaultPassword: !process.env.ADMIN_PASSWORD });
     if (b.op === "list") return J(200, { inquiries: await all(store, "inq/"), testimonials: await all(store, "tm/"), feedback: await all(store, "fb/") });
+    if (b.op === "founder") {
+      const img = String(b.img || "");
+      if (img.length > 2500000 || (img && !/^data:image\/(jpeg|png|webp);base64,/.test(img) && !/^img\//.test(img))) return J(400, { error: "Photo is not valid or too large." });
+      await store.setJSON("cfg/founder", { img, name: cut(b.name, 120), role: cut(b.role, 120), updatedAt: now });
+      return J(200, { ok: true });
+    }
     const p = KIND[b.kind]; if (!p) return J(400, { error: "Unknown record type" });
     if (b.op === "create" && b.kind === "inquiry") {
       const id = rid(), r = b.data || {};

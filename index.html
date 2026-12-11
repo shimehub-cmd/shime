@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Shime Wedding Planner + Events | Addis Ababa</title><meta name="description" content="Wedding planning and event management in Addis Ababa, Ethiopia. Call 0911606003.">
-<meta property="og:title" content="Shime Wedding Planner + Events"><meta property="og:image" content="img/hero.jpg"><meta name="theme-color" content="#17231d">
+<meta property="og:title" content="Shime Wedding Planner + Events"><meta property="og:image" content="img/hero.jpg"><meta name="theme-color" content="#2b1d2e">
 <link rel="icon" href="img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@300;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EventPlanner","name":"Shime Wedding Planner + Events","telephone":"+251911606003","email":"shemeweddingplanner@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"}}</script>
@@ -51,7 +51,7 @@
 let gi=0;
 onReady(async()=>{
  $('#hero').style.backgroundImage=`linear-gradient(0deg,#0b1510f5 12%,#0b1510b0 55%,#0b151050 100%),url("${C.hero}")`;
- const F=C.founder||{};$('#fimg').src=F.img||'img/founder.svg';if(F.name)$('#fname').textContent=F.name;if(F.role)$('#frole').textContent=F.role;
+ const F=C.founder||{};$('#fimg').src=F.img||'img/founder.svg';if(F.name)$('#fname').textContent=F.name;if(F.role)$('#frole').textContent=F.role;fetch('/api/shime?a=founder').then(r=>r.json()).then(f=>{if(f.img)$('#fimg').src=f.img;if(f.name)$('#fname').textContent=f.name;if(f.role)$('#frole').textContent=f.role}).catch(()=>{});
  $('#c1').innerHTML=`<small>Call</small>${show(C.phone)}`;$('#c1').href='tel:'+tel(C.phone);
  if(C.phone2){$('#c2').innerHTML=`<small>Call</small>${show(C.phone2)}`;$('#c2').href='tel:'+tel(C.phone2)}else $('#c2').remove();
  $('#ce').innerHTML=`<small>Email</small>${esc(C.email)}`;$('#ce').href='mailto:'+C.email;$('#cw').href='https://wa.me/'+C.whatsapp;

@@ -13,3 +13,8 @@ Pages: index.html (home), about.html, plan.html (Plan Your Day), feedback.html, 
 4. Replace img/founder.svg with the founder's photo: upload it in Admin > Pictures, or add img/founder.jpg and set
    "founder.img" in site-config.json. Upload partner logos in Admin > Pictures (they show as text until then).
 5. Add the real TikTok link and office address in Admin > Site content.
+
+--- v3 updates ---
+Palette: plum, rose and sage (CSS variables at top of assets/site.css). Header: true glassmorphism (backdrop blur + hairline borders).
+Admin: sidebar navigation, analytics dashboard (live refresh every 20s, sample-data preview), Bookings calendar (block dates),
+Founder profile (upload photo, save and publish live through the backend, no redeploy), Security (sign out, full JSON backup).
