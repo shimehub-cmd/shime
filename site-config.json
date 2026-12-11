@@ -1,8 +1,9 @@
 {
  "brand": "Shime Wedding Planner + Events",
  "phone": "0911606003",
- "email": "shimehub@gmail.com",
+ "email": "shemeweddingplanner@gmail.com",
  "address": "Addis Ababa, Ethiopia",
+ "addressDetail": "Awlo Building, 3rd Floor, A302, Bole",
  "instagram": "https://instagram.com/shime_wedding_plannerevents",
  "about": "Shime is a full-service wedding planning and events studio in Addis Ababa. We work with trusted photographers, decorators, makeup artists and venues to deliver weddings that feel personal, from traditional Ethiopian ceremonies to modern receptions.",
  "currency": "ETB",
@@ -99,12 +100,12 @@
  "booked": [],
  "stats": [
   {
-   "n": "9+",
-   "l": "Years of experience"
+   "n": "15+",
+   "l": "Years"
   },
   {
-   "n": "400+",
-   "l": "Weddings and events"
+   "n": "2,000+",
+   "l": "Weddings and Events"
   },
   {
    "n": "7",
@@ -121,32 +122,32 @@
  "partners": [
   {
    "name": "Sheraton Addis Hotel",
-   "logo": ""
+   "logo": "img/partners/sheraton.png"
   },
   {
-   "name": "Diolopol Hotel",
-   "logo": ""
+   "name": "De Leopol Hotel",
+   "logo": "img/partners/de-leopol.png"
   },
   {
-   "name": "Skylight Hotel",
-   "logo": ""
+   "name": "Ethiopian Skylight Hotel",
+   "logo": "img/partners/skylight.png"
   },
   {
-   "name": "Hilton Hotel",
-   "logo": ""
+   "name": "Hilton Addis Ababa",
+   "logo": "img/partners/hilton.png"
   },
   {
-   "name": "Hyatt Regency Hotel",
-   "logo": ""
+   "name": "Hyatt Regency Addis Ababa",
+   "logo": "img/partners/hyatt.png"
   },
   {
    "name": "Harmony Hotel",
-   "logo": ""
+   "logo": "img/partners/harmony.png"
   },
   {
    "name": "Friendship Park",
    "alt": "ወዳጅነት ፓርክ",
-   "logo": ""
+   "logo": "img/partners/friendship-park.png"
   }
  ]
 }

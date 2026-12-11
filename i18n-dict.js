@@ -57,7 +57,7 @@ Object.assign(window.SHIME_T,{
 "Thoughtfully planned celebrations, personalized experiences, and unforgettable moments.":"በጥንቃቄ የታቀዱ ድግሶች፣ ለእርስዎ የተበጁ ተሞክሮዎች እና የማይረሱ ጊዜያት።",
 "Explore Our Services":"አገልግሎቶቻችንን ይመልከቱ","Talk to Us":"ያነጋግሩን",
 "THE FOUNDER OF SHIME WEDDING PLANNER + EVENTS":"የሽሜ የሠርግ አቀናባሪ + ዝግጅቶች መስራች","Founder & CEO":"መስራች እና ዋና ሥራ አስፈጻሚ","Shimelis Tesfaye Chekol":"ሽመልስ ተስፋዬ ጨኮል","Read More":"ተጨማሪ ያንብቡ","→":"→",
-"With over":"በሠርግ ዕቅድ እና ዝግጅት ዘርፍ ከ","9 years of experience":"9 ዓመታት በላይ ልምድ","in the wedding planning and events industry and a portfolio of":"እና የ","400+ weddings and events":"400+ ሠርጎች እና ዝግጅቶች",
+"With over":"በሠርግ ዕቅድ እና ዝግጅት ዘርፍ ከ","15 years of experience":"15 ዓመታት በላይ ልምድ","in the wedding planning and events industry and a portfolio of":"እና የ","2,000+ weddings and events":"2,000+ ሠርጎች እና ዝግጅቶች",
 ", Shimelis Tesfaye Chekol has built Shime around a vision of exceptional celebrations, thoughtful planning, and outstanding service.":" ፖርትፎሊዮ ያለው ሽመልስ ተስፋዬ ጨኮል፣ ሽሜን ለልዩ ድግሶች፣ ለጥንቃቄ የተሞላ ዕቅድ እና ለላቀ አገልግሎት በሚል ራዕይ ገንብቷል።",
 "Read his full story":"ሙሉ ታሪኩን ያንብቡ","About Shime":"ስለ ሽሜ","Trusted partners":"የታመኑ አጋሮቻችን","Our trusted partners":"የታመኑ አጋሮቻችን","Partners":"አጋሮች","What we do":"የምናደርገው",
 "Plan Your Day":"ቀንዎን ያቅዱ","Plan your day":"ቀንዎን ያቅዱ","Feedback":"አስተያየት","Your feedback":"የእርስዎ አስተያየት","Public testimonial":"ይፋዊ ምስክርነት","Private feedback":"የግል አስተያየት","Share your experience":"ተሞክሮዎን ያካፍሉ","Kind words":"መልካም ቃላት",
@@ -65,4 +65,4 @@ Object.assign(window.SHIME_T,{
 "Visit us":"ይጎብኙን","Explore":"ያስሱ","View on map":"በካርታ ይመልከቱ","WhatsApp":"ዋትስአፕ","Instagram":"ኢንስታግራም","TikTok":"ቲክቶክ","Home":"መነሻ","Gallery":"ማዕከለ ፎቶ","Packages":"ፓኬጆች",
 "Wedding date":"የሠርግ ቀን","Send inquiry":"ጥያቄ ላክ","Full name":"ሙሉ ስም","Phone":"ስልክ","Email":"ኢሜይል","Message":"መልዕክት",
 "Creativity":"ፈጠራ","Professionalism":"ሙያዊነት","Trusted relationships":"የታመኑ ግንኙነቶች","Personalized attention":"ለእርስዎ የተበጀ ትኩረት","What makes Shime different":"ሽሜን ልዩ የሚያደርገው",
-"Years of experience":"ዓመታት ልምድ","Weddings and events":"ሠርጎች እና ዝግጅቶች","Trusted venue partners":"የታመኑ የስፍራ አጋሮች","Every celebration deserves to be extraordinary.":"እያንዳንዱ ድግስ ልዩ ሊሆን ይገባዋል።"});
+"Years":"ዓመታት","Weddings and Events":"ሠርጎች እና ዝግጅቶች","Trusted venue partners":"የታመኑ የስፍራ አጋሮች","Every celebration deserves to be extraordinary.":"እያንዳንዱ ድግስ ልዩ ሊሆን ይገባዋል።","Awlo Building, 3rd Floor, A302, Bole":"አውሎ ህንፃ፣ 3ኛ ፎቅ፣ A302፣ ቦሌ"});

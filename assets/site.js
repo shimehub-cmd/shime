@@ -18,7 +18,7 @@ async function post(a,d){const r=await fetch(API,{method:'POST',headers:{'Conten
  const tk=C.tiktok||'https://www.tiktok.com/search?q='+encodeURIComponent('shime wedding planner');
  const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
  const f=document.createElement('footer');f.id='foot';f.innerHTML=`<div class="fg"><div><div class="fb0">Shime Wedding Planner + Events</div><p>Thoughtfully planned celebrations, personalized experiences, and unforgettable moments.</p></div>
- <div><h4>Visit us</h4><p>${esc(C.address||'')}</p><a href="${maps}" target="_blank" rel="noopener">View on map</a></div>
+ <div><h4>Visit us</h4><p>${esc(C.address||'')}</p>${C.addressDetail?`<p>${esc(C.addressDetail)}</p>`:''}<a href="${maps}" target="_blank" rel="noopener">View on map</a></div>
  <div><h4>Contact</h4><a href="tel:${tel(C.phone||'')}">${show(C.phone||'')}</a>${C.phone2?`<a href="tel:${tel(C.phone2)}">${show(C.phone2)}</a>`:''}<a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${esc(C.email||'')}">${esc(C.email||'')}</a>
  <div class="soc"><a href="${esc(C.instagram||'#')}" target="_blank" rel="noopener" aria-label="Instagram">${svg('ig')}</a><a href="${esc(tk)}" target="_blank" rel="noopener" aria-label="TikTok">${svg('tt')}</a><a href="https://wa.me/${C.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">${svg('wa')}</a></div></div>
  <div><h4>Explore</h4><a href="index.html">Home</a>${N.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}<a href="index.html#faq">FAQ</a><a href="index.html#contact">Contact</a></div></div>

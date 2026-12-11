@@ -3,7 +3,7 @@
 <meta property="og:title" content="Shime Wedding Planner + Events"><meta property="og:image" content="img/hero.jpg"><meta name="theme-color" content="#17231d">
 <link rel="icon" href="img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Noto+Serif+Ethiopic:wght@300;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"EventPlanner","name":"Shime Wedding Planner + Events","telephone":"+251911606003","email":"shimehub@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EventPlanner","name":"Shime Wedding Planner + Events","telephone":"+251911606003","email":"shemeweddingplanner@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Addis Ababa","addressCountry":"ET"}}</script>
 <link rel="stylesheet" href="assets/site.css"></head><body>
 <div class="note" id="note"></div>
 <main class="home" id="top">
@@ -18,13 +18,14 @@
 <section class="founder" id="founder"><div class="fcard">
  <div class="ph"><img id="fimg" alt="Portrait of Shimelis Tesfaye Chekol, Founder &amp; CEO of Shime" width="800" height="860"></div>
  <div><p class="k">THE FOUNDER OF SHIME WEDDING PLANNER + EVENTS</p><h2 id="fname">Shimelis Tesfaye Chekol</h2><p class="role" id="frole">Founder &amp; CEO</p>
- <p class="in">With over <b>9 years of experience</b> in the wedding planning and events industry and a portfolio of <b>400+ weddings and events</b>, Shimelis Tesfaye Chekol has built Shime around a vision of exceptional celebrations, thoughtful planning, and outstanding service.</p>
+ <p class="in">With over <b>15 years of experience</b> in the wedding planning and events industry and a portfolio of <b>2,000+ weddings and events</b>, Shimelis Tesfaye Chekol has built Shime around a vision of exceptional celebrations, thoughtful planning, and outstanding service.</p>
  <a class="btn pill" href="about.html#founder">Read More <span aria-hidden="true">→</span></a></div>
 </div></section>
 
 <section class="tint" id="services"><div class="wrap"><div class="head"><h2>What we do</h2><p class="sub">Full-service planning and coordination, shaped around your culture, your guests and your venue.</p></div><ul class="svc" id="svc"></ul></div></section>
 
-<section id="partners"><div class="wrap"><div class="head"><h2>Trusted partners</h2><p class="sub">We plan with leading hotels and venues across Addis Ababa, so your day runs smoothly from the first walkthrough.</p></div><div class="pg" id="pg"></div></div></section>
+<section id="partners"><div class="head wrap"><h2>Trusted partners</h2><p class="sub">We plan with leading hotels and venues across Addis Ababa, so your day runs smoothly from the first walkthrough.</p></div>
+<div class="marquee"><div class="track" id="pg"></div></div></section>
 
 <section class="tint" id="process"><div class="wrap"><h2>How it works</h2><div class="steps"><div><h3>Consultation</h3><p>We learn your vision, guest count, date and budget.</p></div><div><h3>Plan and design</h3><p>You get a timeline, budget and a décor concept to approve.</p></div><div><h3>Book vendors</h3><p>We coordinate venue, photo, food, music and florals.</p></div><div><h3>Your day</h3><p>We run everything on site while you celebrate.</p></div></div></div></section>
 
@@ -69,7 +70,7 @@ onReady(async()=>{
  const q=new URLSearchParams(location.search).get('paid');if(q){const n=$('#note');n.style.display='block';n.textContent='Checking your payment…';
   try{const v=await (await fetch('/.netlify/functions/chapa-verify?tx_ref='+q)).json();n.textContent=v.status==='success'?'Payment received. Thank you, we will contact you within 24 hours.':'Payment status: '+(v.status||'unknown')+'. Contact us if you were charged.'}catch(e){n.textContent='Could not confirm payment. Contact us with reference '+q}}
 });
-function partnerTiles(a){return (a||[]).map(p=>`<div class="pt">${p.logo?`<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`:`<span class="wm">${esc(p.name)}</span>`}${p.alt?`<small>${esc(p.alt)}</small>`:''}</div>`).join('')}
+function partnerTiles(a){const one=(a||[]).map(p=>`<div class="pt">${p.logo?`<img src="${p.logo}" alt="${esc(p.name)} logo" loading="lazy">`:`<span class="wm">${esc(p.name)}</span>`}${p.alt?`<small>${esc(p.alt)}</small>`:''}</div>`).join('');return one+one}
 const lb=$('#lb');function openLb(i){gi=(i+C.gallery.length)%C.gallery.length;$('#lb img').src=C.gallery[gi];$('#lc').textContent=(gi+1)+' / '+C.gallery.length;lb.classList.add('o');document.body.style.overflow='hidden'}
 function closeLb(){lb.classList.remove('o');document.body.style.overflow=''}
 $('#lx').onclick=closeLb;$('#lp').onclick=()=>openLb(gi-1);$('#ln').onclick=()=>openLb(gi+1);lb.onclick=e=>{if(e.target===lb)closeLb()};
