@@ -23,3 +23,5 @@ Founder profile (upload photo, save and publish live through the backend, no red
 Palette: logo gold (#D5AC36) with ivory white and warm espresso ink. Gold is for fills/accents; text on gold uses ink (7.8:1) and gold text on light uses deep gold #8A6A12 (5:1).
 Separate pages: index, about, services, gallery, packages (with FAQ + quote form), plan, reviews, contact (+ feedback). Header: Home, About, Services, Gallery, Packages, Plan Your Day, Reviews, Contact.
 Admin: sample data is ON by default in every tab (banner at top, "Use real data" to switch). Edits are disabled while sample data is shown.
+
+--- v5 --- Cleaner glass header (readable on every page, bar hides on scroll), plan/feedback content no longer sits under the header, admin sample-data switch in sidebar (real mode shows empty states, never stale demo records).
